@@ -1,9 +1,9 @@
 {
- "wersja": "1.1",
- "data": "2026-12-26",
+ "wersja": "1.2",
+ "data": "2026-12-30",
  "co": [
-  "Numer wersji i przycisk „Sprawdź aktualizacje” w Ustawieniach",
-  "Lista zmian przed aktualizacją",
-  "Aktualizacja dopiero po Twojej zgodzie, dane zostają bez zmian"
+  "Wybór koloru aplikacji: 8 kolorów",
+  "Tło ciemne, czarne albo jasne",
+  "Znajdziesz to w Ustawieniach, w części „Wygląd”"
  ]
 }
