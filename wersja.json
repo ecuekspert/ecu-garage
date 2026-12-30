@@ -1,9 +1,5 @@
 {
- "wersja": "1.3",
+ "wersja": "1.4",
  "data": "2026-12-30",
- "co": [
-  "Skanowanie kodu z dowodu rejestracyjnego przy przyjęciu auta",
-  "Marka, model, rejestracja, VIN, rok, silnik i nazwa klienta wpisują się same",
-  "Auto, które już masz w bazie, zostanie rozpoznane"
- ]
+ "co": []
 }

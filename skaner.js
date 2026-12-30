@@ -1,4 +1,4 @@
-/* Odczyt kodu AZTEC na urządzeniu, poza głównym oknem. Zdjęcie nigdzie nie jest wysyłane ani zapisywane. */
-importScripts('vendor/zxing.js');
-ZXingWASM.prepareZXingModule({overrides:{locateFile:p=>new URL('vendor/zxing.wasm',self.location.href).href}});
-onmessage=async e=>{const{n,img,deep}=e.data;let t='',err=0;try{const r=await ZXingWASM.readBarcodes(img,{formats:['Aztec'],tryHarder:!!deep,tryRotate:true,tryInvert:false,tryDownscale:!!deep,maxNumberOfSymbols:1});t=r.find(x=>x.isValid)?.text||''}catch(x){err=1}postMessage({n,t,err})};
+/* Odczyt kodu z dowodu na urządzeniu, poza głównym oknem. Zdjęcie nigdzie nie jest wysyłane ani zapisywane. */
+let ready;try{importScripts('vendor/zxing.js');ready=ZXingWASM.prepareZXingModule({overrides:{locateFile:()=>new URL('vendor/zxing.wasm',self.location.href).href},fireImmediately:true})}catch(x){ready=Promise.reject(x)}
+ready.catch(()=>{});
+onmessage=async e=>{const{n,img,o={}}=e.data;let t='',f='',err='';try{await ready;const r=await ZXingWASM.readBarcodes(img,{formats:['Aztec','QRCode','DataMatrix','PDF417'],tryHarder:true,tryRotate:true,tryInvert:false,tryDownscale:!!o.down,tryDenoise:!!o.den,binarizer:o.glob?'GlobalHistogram':'LocalAverage',maxNumberOfSymbols:4}),v=r.filter(x=>x.isValid&&x.text),x=v.find(y=>/aztec/i.test(y.format))||v[0];if(x){t=x.text;f=String(x.format)}}catch(x){err=String(x?.message||x).slice(0,120)}postMessage({n,t,f,err})};
